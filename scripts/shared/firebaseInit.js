@@ -10,13 +10,13 @@ import { getAuth } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth
 import { getDatabase } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAknf8eKlgeJhoxz4VkKiGJs1UWueNUTTM",
-    authDomain: "join-3255.firebaseapp.com",
-    databaseURL: "https://join-3255-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "join-3255",
-    storageBucket: "join-3255.firebasestorage.app",
-    messagingSenderId: "301039811414",
-    appId: "1:301039811414:web:59a8902ca02d464b84f4f7"
+  apiKey: "AIzaSyBMLq1f_UfqxjSO564wbJEQskntVY8gpVU",
+  authDomain: "saeed-portfolio-join.firebaseapp.com",
+  databaseURL: "https://saeed-portfolio-join-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "saeed-portfolio-join",
+  storageBucket: "saeed-portfolio-join.firebasestorage.app",
+  messagingSenderId: "12339976706",
+  appId: "1:12339976706:web:fa81133a49ddde3bdc651b"
 };
 
 const app = initializeApp(firebaseConfig);
