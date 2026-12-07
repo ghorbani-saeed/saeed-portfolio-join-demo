@@ -1,4 +1,5 @@
-const BASE_URL = "https://saeed-portfolio-join-default-rtdb.europe-west1.firebasedatabase.app";
+const BASE_URL =
+    "https://saeed-portfolio-join-default-rtdb.europe-west1.firebasedatabase.app";
 
 /**
  * Builds the Firebase REST URL for a path, including the auth token of the current user.
@@ -8,15 +9,15 @@ const BASE_URL = "https://saeed-portfolio-join-default-rtdb.europe-west1.firebas
  * @throws {Error} If the auth module cannot be loaded or the token cannot be read.
  */
 async function getAuthUrl(path) {
-  try {
-    const { auth } = await import("./firebaseInit.js");
-    await auth.authStateReady();
-    const token = await auth.currentUser?.getIdToken();
-    return BASE_URL + path + ".json?auth=" + token;
-  } catch (error) {
-    console.error("Fehler beim Erstellen der Auth-URL", error);
-    throw error;
-  }
+    try {
+        const { auth } = await import("./firebaseInit.js");
+        await auth.authStateReady();
+        const token = await auth.currentUser?.getIdToken();
+        return BASE_URL + path + ".json?auth=" + token;
+    } catch (error) {
+        console.error("Fehler beim Erstellen der Auth-URL", error);
+        throw error;
+    }
 }
 
 /**
@@ -26,15 +27,15 @@ async function getAuthUrl(path) {
  * @returns {Promise<*|undefined>} Retrieved Firebase data, or undefined if the request failed.
  */
 async function getData(path = "") {
-  try {
-    let response = await fetch(await getAuthUrl(path));
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
+    try {
+        let response = await fetch(await getAuthUrl(path));
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error("Fehler beim Laden der Daten");
     }
-    return await response.json();
-  } catch (error) {
-    console.error("Fehler beim Laden der Daten");
-  }
 }
 
 /**
@@ -45,18 +46,18 @@ async function getData(path = "") {
  * @throws {Error} If the request fails.
  */
 async function postData(path = "", data = {}) {
-  try {
-    let response = await fetch(await getAuthUrl(path), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return await response.json();
-  } catch (error) {
-    console.error("Fehler beim Hochladen der Daten", error);
-    throw error;
-  }
+    try {
+        let response = await fetch(await getAuthUrl(path), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return await response.json();
+    } catch (error) {
+        console.error("Fehler beim Hochladen der Daten", error);
+        throw error;
+    }
 }
 
 /**
@@ -67,18 +68,18 @@ async function postData(path = "", data = {}) {
  * @throws {Error} If the request fails.
  */
 async function patchData(path = "", data = {}) {
-  try {
-    let response = await fetch(await getAuthUrl(path), {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    return await response.json();
-  } catch (error) {
-    console.error("Fehler beim aktualisieren der Daten", error);
-    throw error;
-  }
+    try {
+        let response = await fetch(await getAuthUrl(path), {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return await response.json();
+    } catch (error) {
+        console.error("Fehler beim aktualisieren der Daten", error);
+        throw error;
+    }
 }
 
 /**
@@ -88,23 +89,23 @@ async function patchData(path = "", data = {}) {
  * @throws {Error} If the request fails.
  */
 async function deleteData(path = "") {
-  try {
-    let response = await fetch(await getAuthUrl(path), {
-      method: "DELETE",
-    });
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
+    try {
+        let response = await fetch(await getAuthUrl(path), {
+            method: "DELETE",
+        });
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error("Fehler beim löschen der Daten", error);
+        throw error;
     }
-    return await response.json();
-  } catch (error) {
-    console.error("Fehler beim löschen der Daten", error);
-    throw error;
-  }
 }
 
 Object.assign(globalThis, {
-  getData,
-  postData,
-  patchData,
-  deleteData
+    getData,
+    postData,
+    patchData,
+    deleteData,
 });
