@@ -1,4 +1,4 @@
-const BASE_URL = "https://join-3255-default-rtdb.europe-west1.firebasedatabase.app/";
+const BASE_URL = "https://saeed-portfolio-join-default-rtdb.europe-west1.firebasedatabase.app";
 
 /**
  * Builds the Firebase REST URL for a path, including the auth token of the current user.
