@@ -102,16 +102,30 @@ function handleLoginOnSubmit(loginForm) {
 export async function userLogin(event) {
     let userCredential;
     try {
-        userCredential = await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('login-password').value);
+        userCredential = await signInWithEmailAndPassword(
+            auth,
+            document.getElementById('email').value,
+            document.getElementById('login-password').value
+        );
     } catch (error) {
         return showErrorMessageForLogin(event);
     }
     let userData = {};
-    const snapshot = await get(ref(db, 'users/' + userCredential.user.uid));
-    if (snapshot.exists()) {
-        userData = snapshot.val();
+    try {
+        const token = await userCredential.user.getIdToken();
+        const res = await fetch(
+            `https://saeed-portfolio-join-default-rtdb.europe-west1.firebasedatabase.app/users/${userCredential.user.uid}.json?auth=${token}`
+        );
+        if (res.ok) {
+            userData = (await res.json()) || {};
+        }
+    } catch (e) {
+        console.warn("User-Profil konnte nicht geladen werden:", e);
     }
-    storeLoggedInUser({ name: userData.name, email: userCredential.user.email });
+    storeLoggedInUser({
+        name: userData.name || userCredential.user.email.split("@")[0],
+        email: userCredential.user.email
+    });
     document.getElementById('auth-form').reset();
     window.location.href = './pages/summary.html';
 }
