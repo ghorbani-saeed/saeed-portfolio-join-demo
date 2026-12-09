@@ -1,17 +1,18 @@
 name: Deploy to FTP
 
-on: 
+on:
   push:
     branches:
       - main
 
 jobs:
   deploy:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        
+
       - name: Load up to ftp server
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
