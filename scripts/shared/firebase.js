@@ -13,7 +13,8 @@ async function getAuthUrl(path) {
         const { auth } = await import("./firebaseInit.js");
         await auth.authStateReady();
         const token = await auth.currentUser?.getIdToken();
-        return BASE_URL + path + ".json?auth=" + token;
+        const cleanPath = path.startsWith("/") ? path : "/" + path;
+        return `${BASE_URL}${cleanPath}.json${token ? `?auth=${token}` : ""}`;
     } catch (error) {
         console.error("Fehler beim Erstellen der Auth-URL", error);
         throw error;
