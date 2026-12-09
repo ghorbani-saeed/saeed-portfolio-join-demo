@@ -26,10 +26,7 @@ async function initSummary() {
 async function loadAllTaskData() {
   try {
     const taskData = await getData("tasks");
-    if (taskData) {
-      const allTasks = taskData ? Object.values(taskData) : [];
-      return allTasks;
-    }
+    return taskData ? Object.values(taskData) : [];
   } catch (error) {
     console.error("Fehler beim Laden der Tasks:", error);
     return [];
@@ -153,8 +150,10 @@ async function loadUserName() {
   await auth.authStateReady();
   const uid = auth.currentUser?.uid;
   const user = uid ? await getData("users/" + uid) : null;
-  const isGuest = localStorage.getItem("name") === "Guest";
-  updateGreetingUI(user, isGuest);
+  const storedName = localStorage.getItem("name");
+  const isGuest = storedName === "Guest";
+  const effectiveUser = user?.name ? user : (storedName && storedName !== "undefined" ? { name: storedName } : null);
+  updateGreetingUI(effectiveUser, isGuest);
 }
 
 /**
